@@ -3,7 +3,7 @@
 import React from 'react';
 import { BQData, BQItem, BQViewMode } from '@/lib/types';
 import { calculateBQTotals, formatNumberId } from '@/lib/utils';
-import { Sparkles, RotateCcw, Plus, Trash2, Eye, Upload } from 'lucide-react';
+import { ClipboardList, RotateCcw, Plus, Trash2, Eye, Upload } from 'lucide-react';
 
 interface BQFormProps {
   data: BQData;
@@ -79,9 +79,9 @@ export const BQForm: React.FC<BQFormProps> = ({
   };
 
   return (
-    <div className="space-y-5 text-slate-800">
-      {/* Quick Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+    <div className="space-y-3 text-slate-800">
+      {/* Flat Quick Action Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#14532D] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/80">
             Bill of Quantity
@@ -90,87 +90,88 @@ export const BQForm: React.FC<BQFormProps> = ({
             Estimasi Biaya &amp; Tender Pekerjaan
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           {onUploadPdf && (
             <button
               type="button"
               onClick={onUploadPdf}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-300 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors"
               title="Upload file PDF BQ / ICE untuk diedit kembali"
             >
-              <Upload className="w-3.5 h-3.5 text-slate-600" />
+              <Upload className="w-3.5 h-3.5 text-slate-500" />
               <span>Edit dari PDF</span>
             </button>
           )}
           <button
             type="button"
             onClick={onLoadSample}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-300 shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            Contoh Data
+            <ClipboardList className="w-3.5 h-3.5 text-slate-500" />
+            <span>Contoh Data</span>
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-red-600 hover:bg-red-50/60 rounded-lg transition-colors border border-transparent hover:border-red-200"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-red-600 hover:bg-red-50/70 rounded-lg transition-colors"
             title="Bersihkan Form"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset
+            <span>Reset</span>
           </button>
         </div>
       </div>
 
-      {/* View Mode Toggle for BQ: Both Pages / ICE / BQ */}
-      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-          <Eye className="w-4 h-4 text-[#15803D]" />
-          <span>Tampilan Preview Dokumen:</span>
+      {/* Single Unified Form Container with Thin Dividers */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-xs divide-y divide-slate-200/80">
+        {/* View Mode Toggle for BQ: Both Pages / ICE / BQ */}
+        <div className="px-5 py-3 bg-slate-50/60 rounded-t-xl flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+            <Eye className="w-4 h-4 text-[#15803D]" />
+            <span>Tampilan Preview Dokumen:</span>
+          </div>
+          <div className="inline-flex rounded-lg bg-slate-200/70 p-1 border border-slate-300/60 text-xs">
+            <button
+              type="button"
+              onClick={() => onViewModeChange('all')}
+              className={`px-3 py-1 rounded-md font-semibold transition-all ${
+                viewMode === 'all'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Semua (2 Hal)
+            </button>
+            <button
+              type="button"
+              onClick={() => onViewModeChange('ice')}
+              className={`px-3 py-1 rounded-md font-semibold transition-all ${
+                viewMode === 'ice'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Hal 1: ICE (Harga)
+            </button>
+            <button
+              type="button"
+              onClick={() => onViewModeChange('bq')}
+              className={`px-3 py-1 rounded-md font-semibold transition-all ${
+                viewMode === 'bq'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Hal 2: BQ (Blank)
+            </button>
+          </div>
         </div>
-        <div className="inline-flex rounded-lg bg-slate-200/70 p-1 border border-slate-300/60 text-xs">
-          <button
-            type="button"
-            onClick={() => onViewModeChange('all')}
-            className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
-              viewMode === 'all'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Semua (2 Hal)
-          </button>
-          <button
-            type="button"
-            onClick={() => onViewModeChange('ice')}
-            className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
-              viewMode === 'ice'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Hal 1: ICE (Harga)
-          </button>
-          <button
-            type="button"
-            onClick={() => onViewModeChange('bq')}
-            className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
-              viewMode === 'bq'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Hal 2: BQ (Blank)
-          </button>
-        </div>
-      </div>
 
-      {/* 1. Informasi Project */}
-      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-          <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
-          Informasi Project &amp; Kontrak
-        </h3>
+        {/* 1. Informasi Project */}
+        <section className="p-5 sm:p-6 space-y-5">
+          <h3 className="text-sm font-semibold text-slate-900">
+            Informasi Project &amp; Kontrak
+          </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -231,22 +232,21 @@ export const BQForm: React.FC<BQFormProps> = ({
         </div>
       </section>
 
-      {/* 2. Daftar Item Pekerjaan */}
-      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
-            Item Pekerjaan ({data.items.length})
-          </h3>
-          <button
-            type="button"
-            onClick={handleAddItem}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#14532D] hover:bg-[#0f3d21] rounded-lg shadow-2xs transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Tambah Item
-          </button>
-        </div>
+        {/* 2. Daftar Item Pekerjaan */}
+        <section className="p-5 sm:p-6 space-y-5">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-slate-900">
+              Item Pekerjaan ({data.items.length})
+            </h3>
+            <button
+              type="button"
+              onClick={handleAddItem}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#14532D] hover:bg-[#0f3d21] rounded-lg shadow-2xs transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Tambah Item
+            </button>
+          </div>
 
         {/* Item Rows */}
         <div className="space-y-3.5">
@@ -424,12 +424,11 @@ export const BQForm: React.FC<BQFormProps> = ({
         </div>
       </section>
 
-      {/* 3. Approval / Tanda Tangan */}
-      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-          <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
-          Penandatangan / Approval
-        </h3>
+        {/* 3. Approval / Tanda Tangan */}
+        <section className="p-5 sm:p-6 space-y-5">
+          <h3 className="text-sm font-semibold text-slate-900">
+            Penandatangan / Approval
+          </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* 1. Dibuat Oleh */}
@@ -523,6 +522,7 @@ export const BQForm: React.FC<BQFormProps> = ({
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 };

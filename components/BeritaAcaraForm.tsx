@@ -8,7 +8,7 @@ import {
   extractNomorUrut,
 } from '@/lib/utils';
 import { DEFAULT_DEPARTMENTS, DEPARTMENT_LABELS } from '@/lib/constants';
-import { Sparkles, RotateCcw, ImagePlus, X, Plus, Check, Upload } from 'lucide-react';
+import { ClipboardList, RotateCcw, ImagePlus, X, Plus, Check, Upload } from 'lucide-react';
 
 interface BeritaAcaraFormProps {
   data: BeritaAcaraData;
@@ -161,55 +161,56 @@ export const BeritaAcaraForm: React.FC<BeritaAcaraFormProps> = ({
   };
 
   return (
-    <div className="space-y-5 text-slate-800">
-      {/* Quick Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+    <div className="space-y-3 text-slate-800">
+      {/* Flat Quick Action Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#14532D] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/80">
             Berita Acara
           </span>
           <span className="text-xs text-slate-500 hidden sm:inline font-medium">
-            Isi formulir untuk pembaruan dokumen real-time
+            Pembaruan dokumen real-time
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           {onUploadPdf && (
             <button
               type="button"
               onClick={onUploadPdf}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-300 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors"
               title="Upload file PDF Berita Acara untuk diedit kembali"
             >
-              <Upload className="w-3.5 h-3.5 text-slate-600" />
+              <Upload className="w-3.5 h-3.5 text-slate-500" />
               <span>Edit dari PDF</span>
             </button>
           )}
           <button
             type="button"
             onClick={onLoadSample}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 rounded-lg transition-colors border border-slate-300 shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            Contoh Data
+            <ClipboardList className="w-3.5 h-3.5 text-slate-500" />
+            <span>Contoh Data</span>
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-red-600 hover:bg-red-50/60 rounded-lg transition-colors border border-transparent hover:border-red-200"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-red-600 hover:bg-red-50/70 rounded-lg transition-colors"
             title="Bersihkan Form"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset
+            <span>Reset</span>
           </button>
         </div>
       </div>
 
-      {/* 1. Informasi Dasar & Nomor Dokumen */}
-      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-          <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
-          Informasi Dasar
-        </h3>
+      {/* Single Unified Form Container with Thin Dividers */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-xs divide-y divide-slate-200/80">
+        {/* 1. Informasi Dasar & Nomor Dokumen */}
+        <section className="p-5 sm:p-6 space-y-5">
+          <h3 className="text-sm font-semibold text-slate-900">
+            Informasi Dasar
+          </h3>
 
         {/* Nomor & Dept Controls */}
         <div className="p-4 bg-slate-50/80 border border-slate-200 rounded-xl space-y-3.5">
@@ -381,12 +382,11 @@ export const BeritaAcaraForm: React.FC<BeritaAcaraFormProps> = ({
         </div>
       </section>
 
-      {/* 2. Deskripsi & Uraian Kejadian */}
-      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-          <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
-          Deskripsi &amp; Kronologi
-        </h3>
+        {/* 2. Deskripsi & Uraian Kejadian */}
+        <section className="p-5 sm:p-6 space-y-5">
+          <h3 className="text-sm font-semibold text-slate-900">
+            Deskripsi &amp; Kronologi
+          </h3>
 
         <div>
           <label htmlFor="deskripsi" className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -431,15 +431,14 @@ export const BeritaAcaraForm: React.FC<BeritaAcaraFormProps> = ({
         </div>
       </section>
 
-      {/* 3. Lampiran Foto */}
-      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
-            Lampiran Foto ({data.photos?.length || 0})
-          </h3>
-          <span className="text-xs text-slate-500 font-medium">Format gambar (JPG, PNG)</span>
-        </div>
+        {/* 3. Lampiran Foto */}
+        <section className="p-5 sm:p-6 space-y-5">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-slate-900">
+              Lampiran Foto ({data.photos?.length || 0})
+            </h3>
+            <span className="text-xs text-slate-500 font-medium">Format gambar (JPG, PNG)</span>
+          </div>
 
         {/* Upload Button & Dropzone */}
         <div>
@@ -497,12 +496,11 @@ export const BeritaAcaraForm: React.FC<BeritaAcaraFormProps> = ({
         )}
       </section>
 
-      {/* 4. Approval / Tanda Tangan */}
-      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-          <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
-          Penandatangan / Approval
-        </h3>
+        {/* 4. Approval / Tanda Tangan */}
+        <section className="p-5 sm:p-6 space-y-5">
+          <h3 className="text-sm font-semibold text-slate-900">
+            Penandatangan / Approval
+          </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* 1. Pelapor */}
@@ -644,6 +642,7 @@ export const BeritaAcaraForm: React.FC<BeritaAcaraFormProps> = ({
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 };
